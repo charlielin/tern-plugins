@@ -1,0 +1,2 @@
+.tn-pane.file .mde .md :is(h1, h2, h3, h4, h5, h6) { color: var(--tk-keyword); }
+.tn-pane.file .mde .md :not(pre) > code { color: var(--tk-number); }

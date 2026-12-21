@@ -1,0 +1,48 @@
+/* 所有图标统一在本文件配置；url 路径相对于 plugin.toml 所在目录。 */
+
+/* 普通 Shell：Rex 风格图标。 */
+[data-program="shell"] {
+  background-image: url(icons/shell/rex-shell.svg);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+[data-program="shell"] > svg {
+  visibility: hidden;
+}
+
+/* Pi：白色图标。切换彩色版时，将文件名改为 pi-color.svg。
+   tooltip 保留原始 pane 标题，因此隐藏名称前缀或手动改名后仍可识别。
+   重启恢复时程序标识可能暂时为 shell，不依赖具体 data-program 值。 */
+[title*="π - "] [data-program] {
+  background-image: url(icons/pi/pi-coding-agent.svg);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+[title*="π - "] [data-program] > svg {
+  visibility: hidden;
+}
+
+/* Yazi：官网图标，按默认的 Yazi: 路径标题识别。 */
+[title*="Yazi: "] [data-program] {
+  background-image: url(icons/yazi/logo.webp);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+[title*="Yazi: "] [data-program] > svg {
+  visibility: hidden;
+}
+
+/* Antigravity CLI：由 window.luau 按 agy / antigravity 命令标记。
+   只替换被标记的图标，兼容同一标签页中同时运行 Pi 的分屏。 */
+[data-program][data-icon="rocket"] {
+  background-image: url(icons/agy/antigravity.png);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+[data-program][data-icon="rocket"] > svg {
+  visibility: hidden;
+}

@@ -1,0 +1,6 @@
+schema = 1
+id = "space-shortcuts"
+name = "Space 快捷键"
+version = "1.0.0"
+description = "按侧栏顺序选择 session。"
+window = "window.luau"

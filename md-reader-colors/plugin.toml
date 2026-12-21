@@ -1,0 +1,6 @@
+schema = 1
+id = "md-reader-colors"
+name = "Markdown 阅读配色"
+version = "0.1.0"
+window = "window.luau"
+styles = ["reader.css"]

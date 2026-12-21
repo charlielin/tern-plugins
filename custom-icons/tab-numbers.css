@@ -1,0 +1,12 @@
+/* 序号与 Space 名称左对齐，按数字实际宽度排版，图标紧随其后。 */
+.tn-vt .nav-items .nav-row {
+  column-gap: 4px;
+}
+.tn-vt .nav-items .nav-row::before {
+  content: "";
+  flex: 0 0 auto;
+  min-width: 8px;
+  text-align: left;
+  font-size: 11px;
+  color: var(--t3);
+}
