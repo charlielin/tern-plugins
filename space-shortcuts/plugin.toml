@@ -1,6 +1,6 @@
 schema = 1
 id = "space-shortcuts"
-name = "Space 快捷键"
+name = "Space Shortcuts"
 version = "1.0.0"
-description = "按侧栏顺序选择 session。"
+description = "Switch to a Space by its position in the sidebar."
 window = "window.luau"

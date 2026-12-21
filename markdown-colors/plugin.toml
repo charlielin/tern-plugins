@@ -1,0 +1,7 @@
+schema = 1
+id = "markdown-colors"
+name = "Markdown Colors"
+description = "Use theme colors for Markdown headings and inline code."
+version = "0.1.0"
+window = "window.luau"
+styles = ["reader.css"]

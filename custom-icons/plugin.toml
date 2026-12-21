@@ -1,7 +1,0 @@
-schema = 1
-id = "custom-icons"
-name = "标签图标与编号"
-version = "1.2.0"
-description = "统一管理 Pi、Shell、Yazi、Antigravity CLI 图标，隐藏 Pi 标题前缀，并在标签页前显示分组内序号。"
-window = "window.luau"
-styles = ["icons.css", "tab-numbers.css"]

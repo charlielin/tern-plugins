@@ -1,0 +1,7 @@
+schema = 1
+id = "tab-enhancer"
+name = "Tab Enhancer"
+version = "1.2.0"
+description = "Number tabs, show program icons and simplify Pi titles."
+window = "window.luau"
+styles = ["icons.css", "tab-numbers.css"]
