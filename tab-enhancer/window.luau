@@ -2,9 +2,17 @@
 tern.chrome.program_icon("agy", "rocket")
 tern.chrome.program_icon("antigravity", "rocket")
 
--- 隐藏 Pi 的标题前缀。保留原始 pane 标题，让图标仍能识别 Pi。
-local generated = tern.kv.get("generated_titles") or {}
+-- 只格式化显示文字，保留用户命名和原始 pane 标题。
 local prefix = "π - "
+local function format_title(tab)
+    if tab.name and tab.name ~= "" then return nil end
+    if string.sub(tab.title, 1, #prefix) == prefix then
+        return string.sub(tab.title, #prefix + 1)
+    end
+    return nil
+end
+tern.chrome.tab_title(format_title)
+
 local numbered_count = nil
 
 local function update_numbers(cx)
@@ -24,46 +32,53 @@ local function update_numbers(cx)
     numbered_count = count
 end
 
-local function update_titles(cx)
+-- 同一批标签变更只读取一次布局。
+local pending = false
+local function schedule_numbers()
+    if pending then return end
+    pending = true
+    tern.timer(0, function(cx)
+        pending = false
+        update_numbers(cx)
+    end)
+end
+
+for _, event in ipairs({ "tab_created", "tab_closed", "session_ended" }) do
+    tern.on(event, schedule_numbers)
+end
+
+-- CLI 新建的标签可能只报告 title，每个窗格首次报告时补查一次布局。
+local seen = {}
+tern.on("title", function(ev)
+    if seen[ev.pane] then return end
+    seen[ev.pane] = true
+    schedule_numbers()
+end)
+tern.on("pane_closed", function(ev)
+    seen[ev.pane] = nil
+end)
+
+-- 旧版把自动标题写成了标签名。只清除仍与旧记录一致的名称。
+local generated = tern.kv.get("generated_titles")
+local function restore(cx, last)
     update_numbers(cx)
-    local changed = false
-    for _, tab in ipairs(cx.session:tabs()) do
-        local key = tostring(tab.id)
-        local title = tab.title or ""
-        local previous = generated[key]
-        local name = tab.name
-        if string.sub(title, 1, #prefix) == prefix then
-            local clean = string.sub(title, #prefix + 1)
-            -- 用户手动命名优先；仅更新本插件生成的名称。
-            if not name or name == "" or name == previous or name == clean then
-                if previous ~= clean then
-                    generated[key] = clean
-                    changed = true
-                end
-                if name ~= clean then
-                    cx.layout:name_tab(tab.id, clean)
-                end
-            end
-        elseif previous and title ~= "" then
-            generated[key] = nil
-            changed = true
-            if name == previous then
+    if not generated then return end
+    if next(generated) then
+        for _, tab in ipairs(cx.session:tabs()) do
+            local key = tostring(tab.id)
+            if generated[key] and tab.name == generated[key] then
                 cx.layout:name_tab(tab.id, nil)
+                generated[key] = nil
             end
         end
     end
-    if changed then
-        tern.kv.set("generated_titles", generated)
+    if last or not next(generated) then
+        generated = nil
+        tern.kv.set("generated_titles", nil)
     end
 end
 
-tern.on("window_start", update_titles)
-for _, event in ipairs({ "title", "tab_created", "tab_closed", "pane_created", "focus", "cwd", "session_ended" }) do
-    tern.on(event, function(_, cx) update_titles(cx) end)
-end
-
--- 冷启动时会话由 daemon 异步恢复，window_start / timer(0) 可能看不到标签页。
--- 有界补查覆盖恢复过程；之后依靠事件更新，不保持后台轮询。
+-- 冷启动时 daemon 异步恢复会话，最后一次补查后丢弃失效记录。
 for _, delay in ipairs({ 0, 250, 1000, 3000, 10000 }) do
-    tern.timer(delay, update_titles)
+    tern.timer(delay, function(cx) restore(cx, delay == 10000) end)
 end
