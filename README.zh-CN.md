@@ -2,16 +2,16 @@
 
 [English](README.md) · **简体中文**
 
-四个可独立安装的 [Tern](https://docs.stencil.so/tern/) 插件。按需执行下方安装命令。已在 macOS 的 Tern 1.0.1 上验证。
+本仓库包含三个 [Tern](https://docs.stencil.so/tern/) 插件，并提供独立维护的 Agent Panel 的安装入口。各插件均可按需安装。已在 macOS 的 Tern 1.0.1 上验证。
 
-## [Agent Panel](agent-panel/README.zh-CN.md)
+## [Agent Panel](https://github.com/charlielin/tern-agent-panel/blob/main/README.zh-CN.md)
 
 在侧栏查看各会话的 Agent 状态，点击跳转到对应窗格。
 
-<img src="agent-panel/assets/agent-panel.png" width="320" alt="Agent Panel">
+<img src="https://raw.githubusercontent.com/charlielin/tern-agent-panel/main/assets/agent-panel.png" width="320" alt="Agent Panel">
 
 ```sh
-tern plugin install github.com/charlielin/tern-plugins/agent-panel
+tern plugin install github.com/charlielin/tern-agent-panel
 ```
 
 ## [Tab Enhancer](tab-enhancer/README.zh-CN.md)

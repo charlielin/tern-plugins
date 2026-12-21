@@ -2,16 +2,16 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Four independent plugins for [Tern](https://docs.stencil.so/tern/). Run the install command for each plugin you want. Tested on macOS with Tern 1.0.1.
+This repository contains three [Tern](https://docs.stencil.so/tern/) plugins and links to Agent Panel, which is maintained separately. Install each plugin independently. Tested on macOS with Tern 1.0.1.
 
-## [Agent Panel](agent-panel/README.md)
+## [Agent Panel](https://github.com/charlielin/tern-agent-panel)
 
 See agent status across sessions and click a row to focus its pane.
 
-<img src="agent-panel/assets/agent-panel-en.png" width="320" alt="Agent Panel">
+<img src="https://raw.githubusercontent.com/charlielin/tern-agent-panel/main/assets/agent-panel-en.png" width="320" alt="Agent Panel">
 
 ```sh
-tern plugin install github.com/charlielin/tern-plugins/agent-panel
+tern plugin install github.com/charlielin/tern-agent-panel
 ```
 
 ## [Tab Enhancer](tab-enhancer/README.md)
