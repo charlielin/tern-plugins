@@ -1,0 +1,11 @@
+tabs vertical
+tabs activity on
+rename "Project"
+tab new
+rename "Review"
+wait 250
+hover .tn-vt .nav-items .nav-row:nth-of-type(2)
+shot numbered
+tabs activity off
+tab prev
+shot selected

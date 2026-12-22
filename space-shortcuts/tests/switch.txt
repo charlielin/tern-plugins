@@ -1,0 +1,11 @@
+ready
+run "echo first-space"
+session new Second
+ready
+run "echo second-space"
+plugins run plugin.space-shortcuts.session_1
+expect "first-space"
+plugins run plugin.space-shortcuts.session_2
+expect "second-space"
+plugins run plugin.space-shortcuts.session_10
+expect "second-space"
