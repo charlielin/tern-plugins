@@ -13,6 +13,33 @@ local function format_title(tab)
 end
 tern.chrome.tab_title(format_title)
 
+local pi_icon_rules = ""
+local function update_pi_icons(cx)
+    local panes = {}
+    for _, agent in ipairs(cx.agents:list()) do
+        local command = agent.command or ""
+        if agent.state ~= "exited" and (agent.program == "pi" or agent.program == "pi-tern"
+            or command:match("^%s*tern%s+acp%s+pi%s*$") or command:match("^%s*tern%s+acp%s+pi%s")) then
+            table.insert(panes, agent.pane)
+        end
+    end
+    table.sort(panes)
+    local rules = {}
+    for _, pane in ipairs(panes) do
+        local icon = string.format('[data-program][data-pane="%d"]', pane)
+        table.insert(rules, icon .. ' { background-image: url(icons/pi/pi-coding-agent.svg); background-size: contain; background-position: center; background-repeat: no-repeat; }')
+        table.insert(rules, icon .. ' > svg { visibility: hidden; }')
+    end
+    local sheet = table.concat(rules, "\n")
+    if sheet == pi_icon_rules then return end
+    tern.css("pi-icons", sheet)
+    pi_icon_rules = sheet
+end
+
+for _, event in ipairs({ "agent_state", "pane_closed", "session_ended" }) do
+    tern.on(event, function(_, cx) update_pi_icons(cx) end)
+end
+
 local numbered_count = nil
 
 local function update_numbers(cx)
@@ -62,6 +89,7 @@ end)
 local generated = tern.kv.get("generated_titles")
 local function restore(cx, last)
     update_numbers(cx)
+    update_pi_icons(cx)
     if not generated then return end
     if next(generated) then
         for _, tab in ipairs(cx.session:tabs()) do
