@@ -40,23 +40,20 @@ for _, event in ipairs({ "agent_state", "pane_closed", "session_ended" }) do
     tern.on(event, function(_, cx) update_pi_icons(cx) end)
 end
 
-local numbered_count = nil
+local numbered_sheet = ""
 
 local function update_numbers(cx)
-    local count = 0
-    for _, session in ipairs(cx.session:sessions()) do
-        count = math.max(count, #session.tabs)
-    end
-    if count == numbered_count then return end
     local rules = {}
-    for index = 1, count do
-        rules[index] = string.format(
-            '.tn-vt .nav-items .nav-row:nth-of-type(%d)::before { content: "%d"; }',
-            index, index
-        )
+    for _, tab in ipairs(cx.session:tabs()) do
+        table.insert(rules, string.format(
+            '.tn-vt .nav-items .nav-row:has([data-pane="%d"])::before { content: "%d"; }',
+            tab.pane, tab.position
+        ))
     end
-    tern.css("tab-numbers", table.concat(rules, "\n"))
-    numbered_count = count
+    local sheet = table.concat(rules, "\n")
+    if sheet == numbered_sheet then return end
+    tern.css("tab-numbers", sheet)
+    numbered_sheet = sheet
 end
 
 -- 同一批标签变更只读取一次布局。
@@ -70,7 +67,7 @@ local function schedule_numbers()
     end)
 end
 
-for _, event in ipairs({ "tab_created", "tab_closed", "session_ended" }) do
+for _, event in ipairs({ "tab_created", "tab_closed", "session_ended", "focus", "pane_created", "pane_closed" }) do
     tern.on(event, schedule_numbers)
 end
 

@@ -10,11 +10,13 @@ Illustration with sample content.
 
 ## Install
 
+Requires Tern 1.0.8 or later.
+
 ```sh
 tern plugin install github.com/charlielin/tern-plugins/tab-enhancer
 ```
 
-Each Space starts at 1. Drag a tab to change its number. Numbers are visual labels. The plugin assigns no shortcuts. Pi titles lose the leading `π - ` in the sidebar. Manually named tabs keep their names.
+Each Space starts at 1. Drag a tab to change its number. When Tern groups or sorts tabs, numbers follow their positions in the original Space rather than their displayed order. Numbers are visual labels. The plugin assigns no shortcuts. Manually named tabs keep their names.
 
 Shell and Antigravity CLI use program markers. Pi and Yazi rely on the original title containing `π - ` or `Yazi: `. Custom title formats may prevent a match.
 

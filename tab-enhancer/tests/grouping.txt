@@ -1,0 +1,25 @@
+tabs vertical
+ready
+rename "Zulu"
+tab new
+rename "Alpha"
+tabs sort name
+wait 1000
+shot name-sorted
+tabs group directory
+wait 1000
+shot directory-grouped
+tabs group status
+wait 1000
+shot status-grouped
+tabs group remote
+wait 1000
+shot remote-grouped
+tabs group session
+tabs sort manual
+split right
+wait 250
+shot split-focused
+focus left
+wait 250
+shot split-refocused

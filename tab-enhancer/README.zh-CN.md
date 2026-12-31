@@ -10,11 +10,13 @@
 
 ## 安装
 
+需要 Tern 1.0.8 或更新版本。
+
 ```sh
 tern plugin install github.com/charlielin/tern-plugins/tab-enhancer
 ```
 
-每个 Space 从 1 开始编号，拖动标签后自动更新。编号仅用于显示，插件不绑定按键。侧栏会隐藏 Pi 标题的 `π - ` 前缀，保留手动命名。
+每个 Space 从 1 开始编号，拖动标签后自动更新。使用 Tern 的分组或排序时，编号仍跟随标签在原 Space 中的位置，不随显示位置改变。编号仅用于显示，插件不绑定按键。手动命名的标签保留原名。
 
 Shell 和 Antigravity CLI 按程序标记识别。Pi 和 Yazi 依赖原始标题中的 `π - ` 和 `Yazi: `，自定义标题格式可能导致图标不匹配。
 
